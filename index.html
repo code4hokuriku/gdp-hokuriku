@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>都道府県GDP 比較 — 成長は人口か、就業者か、生産性か</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="page-head">
+    <h1>都道府県GDP 比較</h1>
+    <p class="lede">実質県内総生産の伸びを「就業者数」と「就業者1人当たり生産額（労働生産性）」に分けて、47都道府県を比べます。</p>
+  </header>
+
+  <form class="filters" id="filters" aria-label="比較条件">
+    <label>期間
+      <select id="from"></select><span aria-hidden="true">〜</span><select id="to"></select>
+    </label>
+    <label><span class="key key-1" aria-hidden="true"></span><select id="p1"></select></label>
+    <label><span class="key key-2" aria-hidden="true"></span><select id="p2"></select></label>
+    <label><span class="key key-3" aria-hidden="true"></span><select id="p3"></select></label>
+  </form>
+
+  <section class="tiles" id="tiles" aria-live="polite"></section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>成長の分解ランキング</h2>
+      <p class="sub">実質GDP年率成長 ＝ <span class="legend-item"><span class="swatch sw-w"></span>就業者数の伸び</span> ＋ <span class="legend-item"><span class="swatch sw-p"></span>労働生産性の伸び</span>　● は合計（GDP成長）</p>
+    </div>
+    <div id="rank" class="chart"></div>
+    <details><summary>表で見る</summary><div id="rank-table" class="table-wrap"></div></details>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>散布図で関係を見る</h2>
+      <div class="inline-controls">
+        <label>横軸 <select id="sx"></select></label>
+        <label>縦軸 <select id="sy"></select></label>
+      </div>
+      <p class="sub" id="scatter-note"></p>
+    </div>
+    <div id="scatter" class="chart"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>推移</h2>
+      <div class="inline-controls">
+        <label>指標 <select id="ind"></select></label>
+        <label>表示 <select id="mode"><option value="index">始点＝100 の指数</option><option value="raw">実数</option></select></label>
+      </div>
+      <p class="sub">灰色の線は他の都道府県。</p>
+    </div>
+    <div id="line" class="chart"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>産業別の増減（名目）</h2>
+      <div class="inline-controls">
+        <label>県 <select id="sp"></select></label>
+        <label>粒度 <select id="slevel"><option value="top">大分類</option><option value="detail">細分類</option></select></label>
+      </div>
+      <p class="sub" id="sector-note"></p>
+    </div>
+    <div id="sector" class="chart"></div>
+  </section>
+
+  <footer class="foot">
+    <h2>データと注意点</h2>
+    <ul id="sources"></ul>
+    <ul class="caveats">
+      <li>労働生産性 ＝ 実質県内総生産 ÷ 県内就業者数（勤務地ベース）。労働時間は考慮していないため、短時間労働者が多い県ほど低く出ます。</li>
+      <li>GDPには持ち家の帰属家賃（住宅賃貸業）が含まれます。電気業・化学など資本集約型産業の多い県は1人当たりが高く出ます。</li>
+      <li>実質値は連鎖方式のため、産業別の寄与は名目値で示しています。</li>
+      <li>開業率は雇用保険の新規成立事業所数 ÷ 適用事業所数（年度平均）。支店の新設を含み、雇用者のいない個人事業主は含みません。</li>
+    </ul>
+    <details><summary>「データでみる北陸」掲載データ一覧（北陸経済連合会）</summary><ul id="catalog" class="catalog"></ul></details>
+    <p class="api-note">データ: <a href="data.js">data.js</a>（<code>globalThis.GDP_DATA</code>）。サーバー不要の静的サイトです。</p>
+  </footer>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+</div>
+<script src="data.js"></script>
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
